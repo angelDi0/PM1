@@ -14,6 +14,7 @@ import com.example.inventory.data.Item
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import java.io.IOError
@@ -59,6 +60,37 @@ class ItemDaoTest {
         val allItems = itemDao.getAllItems().first()
         assertEquals(allItems[0], item1)
         assertEquals(allItems[1], item2)
+    }
+
+    @Test
+    @Throws(Exception::class)
+    fun daoUpdateItems_udpateItemsDB() = runBlocking {
+        addTwoItemToDb()
+        itemDao.update(Item(1, "Manzanas", 15.0, 25))
+        itemDao.update(Item(2, "Platanos", 5.0, 50))
+
+        val allItems = itemDao.getAllItems().first()
+        assertEquals(allItems[0], Item(1, "Manzanas", 15.0, 25))
+        assertEquals(allItems[1], Item(2, "Platanos", 5.0, 50))
+    }
+
+    @Test
+    @Throws(Exception::class)
+    fun daoDeleteItems_deletesAllItemsFromDB() = runBlocking{
+        addTwoItemToDb()
+        itemDao.delete(item1)
+        itemDao.delete(item2)
+
+        val allItems = itemDao.getAllItems().first()
+        assertTrue(allItems.isEmpty())
+    }
+
+    @Test
+    @Throws(Exception::class)
+    fun daoGetItem_returnItemFromDB() = runBlocking {
+        addOneItemDb()
+        val item = itemDao.getItem(1)
+        assertEquals(item.first(), item1)
     }
 
     private suspend fun addOneItemDb(){
