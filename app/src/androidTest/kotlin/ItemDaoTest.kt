@@ -55,7 +55,7 @@ class ItemDaoTest {
     @Test
     @Throws(Exception::class)
     fun doGetAllItems_returnAllItemsFromDB() = runBlocking {
-        addOneItemDb()
+        addTwoItemToDb()
         val allItems = itemDao.getAllItems().first()
         assertEquals(allItems[0], item1)
         assertEquals(allItems[1], item2)
