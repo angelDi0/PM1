@@ -48,6 +48,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import com.example.reply.R
@@ -64,7 +65,8 @@ fun ReplyDetailsScreen(
     BackHandler {
         onBackPressed()
     }
-    Box(modifier = modifier) {
+    // realized un cambio en el modifier para que si me acepte el camino para el test de este composable
+    Box(modifier = modifier.testTag("Details Screen")) {
         LazyColumn(
             contentPadding = WindowInsets.safeDrawing.asPaddingValues(),
             modifier = Modifier
