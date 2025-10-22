@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.reply.data.Email
 import com.example.reply.data.MailboxType
+import com.example.reply.ui.utils.ReplyContentType
 import com.example.reply.ui.utils.ReplyNavigationType
 
 @Composable
@@ -30,26 +31,32 @@ fun ReplyApp(
     modifier: Modifier = Modifier,
 ) {
     val navigationType: ReplyNavigationType
+    val contentType: ReplyContentType
     val viewModel: ReplyViewModel = viewModel()
     val replyUiState = viewModel.uiState.collectAsState().value
 
     when (windowSize) {
         WindowWidthSizeClass.Compact -> {
+            contentType = ReplyContentType.LIST_ONLY
             navigationType = ReplyNavigationType.BOTTOM_NAVIGATION
         }
         WindowWidthSizeClass.Medium -> {
+            contentType = ReplyContentType.LIST_ONLY
             navigationType = ReplyNavigationType.NAVIGATION_RAIL
         }
         WindowWidthSizeClass.Expanded -> {
+            contentType = ReplyContentType.LIST_DETAIL
             navigationType = ReplyNavigationType.PERMANENT_NAVIGATION_DRAWER
         }
         else -> {
+            contentType = ReplyContentType.LIST_ONLY
             navigationType = ReplyNavigationType.BOTTOM_NAVIGATION
         }
     }
     ReplyHomeScreen(
         navigationType = navigationType,
         replyUiState = replyUiState,
+        contentType = contentType,
         onTabPressed = { mailboxType: MailboxType ->
             viewModel.updateCurrentMailbox(mailboxType = mailboxType)
             viewModel.resetHomeScreenStates()
@@ -63,5 +70,6 @@ fun ReplyApp(
             viewModel.resetHomeScreenStates()
         },
         modifier = modifier
+
     )
 }
